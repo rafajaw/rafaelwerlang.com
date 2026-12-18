@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AI answer you can prove wrong — Rafael Werlang</title>
+<meta name="description" content="Whoever runs an AI model can change the answer you get, and you would never know. Kanonic makes every answer checkable. It is open source, and the first model it runs is Kimi K3.1 Pro.">
+<link rel="canonical" href="https://rafaelwerlang.com/posts/kanonic/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An AI answer you can prove wrong — Rafael Werlang">
+<meta property="og:description" content="Whoever runs an AI model can change the answer you get, and you would never know. Kanonic makes every answer checkable. It is open source, and the first model it runs is Kimi K3.1 Pro.">
+<meta property="og:url" content="https://rafaelwerlang.com/posts/kanonic/">
+<meta property="og:image" content="https://rafaelwerlang.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="alternate" type="application/rss+xml" title="Rafael Werlang" href="/rss.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/InterTight.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
+<script src="/js/speed.js" defer></script>
+<script data-goatcounter="https://rafaelwerlang.goatcounter.com/count" src="/js/count.js" async></script>
+</head>
+<body data-kind="post">
+<a class="skip" href="#app">Skip to content</a>
+<header class="top mono">
+  <a class="brand" href="/">Rafael Werlang</a>
+  <nav class="nav">
+    <a href="/">Index</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/rafajaw" rel="noopener" target="_blank">GitHub</a>
+    <a href="/rss.xml">RSS</a>
+  </nav>
+</header>
+<main id="app" data-kind="post">
+<article class="post">
+  <header class="post-hero">
+    <p class="post-meta mono"><a href="/">← Index</a><span><time datetime="2026-12-18">Dec 18, 2026</time> · 3 min read<button type="button" class="speed-btn" data-speed aria-label="Speed read this post"><svg class="speed-ico" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0v4.5M6 11.5V16" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="8" r="1.9" fill="var(--hot)"/></svg>Speed read</button></span></p>
+    
+    <h1 class="post-title split">An AI answer you can prove wrong</h1>
+    <p class="post-desc"><em>Whoever runs an AI model can change the answer you get, and you would never know. Kanonic makes every answer checkable. It is open source, and the first model it runs is Kimi K3.1 Pro.</em></p>
+    <div class="tags mono"><span class="tag">ai</span><span class="tag">verification</span><span class="tag">open-source</span><span class="tag">rust</span></div>
+  </header>
+  <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#the-answer-nobody-can-check">The answer nobody can check</a></li><li class="l2"><a href="#what-it-does">What it does</a></li><li class="l2"><a href="#how-a-lie-gets-caught">How a lie gets caught</a></li><li class="l2"><a href="#its-still-the-same-model">It's still the same model</a></li><li class="l2"><a href="#what-its-for">What it's for</a></li></ol></nav>
+  <div class="prose">
+<p>When you ask an AI a question, you get back an answer. You have no way to know what produced it.</p>
+<p>You asked for a specific model. The company running it could serve you a cheaper compressed copy to save on hardware, or a smaller model altogether. Worse, it could run the real model and then pass the answer through a second model of its own, one that rewrites it before it reaches you.</p>
+<h2 id="the-answer-nobody-can-check"><a class="anchor" href="#the-answer-nobody-can-check" aria-hidden="true">#</a>The answer nobody can check</h2>
+<p>That second model doesn't need to touch every answer. Only the ones that matter to whoever runs it.</p>
+<ul><li>A question about a political candidate comes back a little warmer, or a little colder.</li><li>A fact gets quietly changed.</li><li>One company, one product or one person always comes out ahead, or always comes out looking worse.</li></ul>
+<p>Everything else stays untouched, so every test you run passes. And you would never find out. There is no way to confirm that the answer you got is the answer the model gave. Asking the same model somewhere else doesn't help: AI models don't give the same answer twice, so a different answer proves nothing.</p>
+<p>AI answers already move money, approve code, review contracts and act on their own as agents. People ask them what to buy, who to trust and what is true. When an answer matters, "trust me" isn't enough.</p>
+<p>So I built Kanonic, and it's now open source.</p>
+<h2 id="what-it-does"><a class="anchor" href="#what-it-does" aria-hidden="true">#</a>What it does</h2>
+<p>Kanonic makes a frontier AI model deterministic and verifiable. The first model it runs is Kimi K3.1 Pro, one of the strongest AI models in the world. When it launched in October 2026, it scored higher than every OpenAI and Google model, their best ones included, on the Artificial Analysis Intelligence Index, an independent ranking of AI models.</p>
+<p>Deterministic means the model gives exactly the same answer, byte for byte, on any machine: a CPU, one GPU, or the model split across several. Normally that isn't true. Two GPUs add numbers in a slightly different order, the tiny rounding differences pile up, and the same question gets different answers. Kanonic runs the model as an exact integer machine, where every rounding is fixed in advance. Two honest runs can't disagree.</p>
+<p>Once the same input always gives the same output, a wrong answer can be proven wrong.</p>
+<h2 id="how-a-lie-gets-caught"><a class="anchor" href="#how-a-lie-gets-caught" aria-hidden="true">#</a>How a lie gets caught</h2>
+<p>An operator running Kanonic publishes its answer along with small fingerprints of the computation as it goes. Anyone can rerun it and compare.</p>
+<p>If the fingerprints don't match, nobody has to rerun the whole model to settle it. A short back-and-forth between the challenger and a defender narrows the disagreement down to one single value inside the model. Then a referee recomputes just that one piece, holding only that piece of the model. The moves of that game form a small proof that anyone can check again later on an ordinary machine.</p>
+<p>No trusted hardware and no zero-knowledge proofs. Checking is paid for only when someone disputes an answer, which is what keeps it cheap enough for a model of this size.</p>
+<h2 id="its-still-the-same-model"><a class="anchor" href="#its-still-the-same-model" aria-hidden="true">#</a>It's still the same model</h2>
+<p>A verifiable model is useless if it isn't the model you wanted. Kanonic picks exactly the same next word as the original model about 99% of the time, and where they differ, the original itself was at a coin flip between two words.</p>
+<p>The foundations, the arithmetic and the formats, are formally proved in Lean, so the rules the machine follows are checked by a proof assistant and not only by tests.</p>
+<h2 id="what-its-for"><a class="anchor" href="#what-its-for" aria-hidden="true">#</a>What it's for</h2>
+<p>Anywhere an AI answer needs to hold up in front of a third party, including places AI couldn't go before:</p>
+<ul><li>a public decision, like scoring grant applications, ranking bids or checking a case against a rule, can be made by a model everyone can re-check, not by someone everyone has to trust;</li><li>a service that promises a specific model can now show it served that model;</li><li>an agent's decision can be checked after the fact by someone who doesn't trust the agent's operator;</li><li>a system that settles disputes on its own, like a blockchain, can use a frontier model's answer and still have a way to catch a false one.</li></ul>
+<p>Kimi K3.1 Pro is the first machine. Kanonic is the engine and the protocol, and more models come next.</p>
+<p>The code, the spec and the proofs are on GitHub: <a href="https://github.com/rafajaw/kanonic" rel="noopener" target="_blank">github.com/rafajaw/kanonic</a>.</p>
+<p>Kanonic is ready to build on. If you're building an on-chain app that needs verifiable decisions from a frontier model, or you want to serve the model as an operator, I'd love to hear about it: dm@rafaelwerlang.com.</p>
+  </div>
+  <nav class="share mono" aria-label="Share this post"><span class="share-k">Share</span><button type="button" class="share-b" data-copy="https://rafaelwerlang.com/posts/kanonic/">Copy link</button><a class="share-b" href="https://x.com/intent/post?text=An%20AI%20answer%20you%20can%20prove%20wrong&amp;url=https%3A%2F%2Frafaelwerlang.com%2Fposts%2Fkanonic%2F" target="_blank" rel="noopener">X</a><a class="share-b" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frafaelwerlang.com%2Fposts%2Fkanonic%2F" target="_blank" rel="noopener">LinkedIn</a><a class="share-b" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Frafaelwerlang.com%2Fposts%2Fkanonic%2F&amp;t=An%20AI%20answer%20you%20can%20prove%20wrong" target="_blank" rel="noopener">HN</a><a class="share-b" href="mailto:?subject=An%20AI%20answer%20you%20can%20prove%20wrong&amp;body=https%3A%2F%2Frafaelwerlang.com%2Fposts%2Fkanonic%2F">Email</a><button type="button" class="share-b share-native" data-native="https://rafaelwerlang.com/posts/kanonic/" hidden>More…</button></nav>
+  <nav class="post-end"><a class="mega-link roll" href="/" data-text="Back to the index">Back to the index</a></nav>
+</article>
+
+</main>
+<footer class="foot">
+  <p class="foot-label mono">Write to me</p>
+  <a class="foot-mail roll" href="mailto:dm@rafaelwerlang.com" data-text="dm@rafaelwerlang.com">dm@rafaelwerlang.com</a>
+  <div class="foot-row mono"><span>© 2026 Rafael Werlang</span><span class="clock">Pescara</span><a href="#app" class="totop">Top ↑</a></div>
+</footer>
+<div class="curtain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+</body>
+</html>
